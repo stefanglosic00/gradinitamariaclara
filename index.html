@@ -21,6 +21,8 @@
             --promo-height: 40px;
             --promo-safe-top: env(safe-area-inset-top, 0px);
             --promo-total: calc(var(--promo-height) + var(--promo-safe-top));
+            /* ONE source of truth for horizontal padding */
+            --container-x: clamp(16px, 3.5vw, 30px);
         }
 
         /* --- GLOBAL --- */
@@ -61,14 +63,19 @@
         }
         h1, h2, h3, h4 { font-family: 'Baloo 2', cursive; line-height: 1.2; margin: 0; }
         a { text-decoration: none; color: inherit; }
+        
+        /* Container uses the same padding everywhere */
         .container { 
             max-width: 1200px; 
             margin: 0 auto; 
             width: 100%; 
-            padding: 0 30px; /* Asta rezolvă problema de padding stânga-dreapta peste TOT în site! */
+            padding-left: var(--container-x);
+            padding-right: var(--container-x);
         }
+        
+        /* Section padding = vertical only (no horizontal padding here) */
         .section-padding { 
-            padding: 80px 0; /* Folosim padding doar sus/jos, lateralul e controlat de container */
+            padding: 80px 0;
         }
         
         /* Titluri de Secțiune */
@@ -83,7 +90,15 @@
             position: fixed; top: var(--promo-total); width: 100%; background: rgba(255,255,255,0.95);
             backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); z-index: 50;
         }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; max-width: 1200px; margin: 0 auto; }
+        /* Header nav aligns with container */
+        .nav-container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 10px var(--container-x); 
+        }
         .logo { display: flex; align-items: center; }
         .nav-links { display: none; gap: 20px; font-weight: 700; color: #555; align-items: center; }
         .nav-links a:hover { color: var(--blue); }
@@ -93,7 +108,7 @@
         /* --- 1. HERO --- */
         .hero {
             display: flex; flex-direction: column; align-items: center; text-align: center;
-            padding: 120px 20px 60px 20px; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+            padding: 120px 0 60px; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
             position: relative; overflow: hidden; min-height: 80vh;
         }
         .hero-text { z-index: 2; margin-bottom: 40px; }
@@ -236,16 +251,16 @@
         .loc-btn { background: transparent; color: white; border: 2px solid white; padding: 8px 16px; border-radius: 20px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s ease; }
         .loc-btn:hover, .loc-btn.active { background: white; color: var(--pink); }
 
-        /* Extindem harta pe toată lățimea containerului folosind margini negative */
+        /* Map full-bleed uses the SAME container padding var */
         .map { 
             display: none; 
-            width: calc(100% + 60px); 
+            width: calc(100% + (2 * var(--container-x))); 
             height: 280px; 
             border-radius: 0; 
             border: none; 
             margin-top: 20px; 
-            margin-left: -30px; 
-            margin-right: -30px; 
+            margin-left: calc(-1 * var(--container-x)); 
+            margin-right: calc(-1 * var(--container-x)); 
             margin-bottom: 0;
         }
         .map.active-map { display: block; }
@@ -277,7 +292,8 @@
            MOBILE STYLES (Max-width: 899px)
            ========================================= */
         @media (max-width: 899px) {
-            .section-padding { padding: 60px 15px; }
+            /* DO NOT add horizontal padding to sections */
+            .section-padding { padding: 60px 0; }
             .c-info { padding: 20px; }
             .c-info h3 { font-size: 1.5rem; }
             .c-info p { font-size: 0.95rem; }
@@ -290,7 +306,8 @@
             .section-padding { padding: 120px 0; }
             
             .nav-links { display: flex; }
-            .hero { flex-direction: row; text-align: left; padding: 150px 8% 100px 8%; justify-content: space-between; }
+            .hero { padding: 150px 0 100px; }
+            .hero .container { flex-direction: row; justify-content: space-between; }
             .hero-text { width: 45%; } .hero h1 { font-size: 4.5rem; }
             .css-sun { width: 150px; height: 150px; top: 100px; right: 10%; }
             .hero-images { width: 45%; height: 400px; }
@@ -414,16 +431,18 @@
         <div class="css-cloud cloud1"></div>
         <div class="css-cloud cloud2"></div>
 
-        <div class="hero-text" data-aos="fade-right">
-            <h1>Aventura cunoașterii începe aici!</h1>
-            <p>O grădiniță acreditată în inima Sibiului, unde educația multilingvă (Română-Germană-Engleză) se împletește cu bucuria jocului zilnic.</p>
-            <a href="#oferta" class="btn-rainbow">Vezi oferta educațională</a>
-        </div>
+        <div class="container" style="display:flex; flex-direction:column; gap:40px;">
+            <div class="hero-text" data-aos="fade-right">
+                <h1>Aventura cunoașterii începe aici!</h1>
+                <p>O grădiniță acreditată în inima Sibiului, unde educația multilingvă (Română-Germană-Engleză) se împletește cu bucuria jocului zilnic.</p>
+                <a href="#oferta" class="btn-rainbow">Vezi oferta educațională</a>
+            </div>
 
-        <div class="hero-images" data-aos="zoom-in" data-aos-delay="200">
-            <img class="hero-img img-1" src="a-teacher-walking-among-small-school-children-on-t-2026-01-05-06-31-48-utc.webp" alt="Copii jucându-se">
-            <img class="hero-img img-2" src="creating-finger-painting-2026-01-08-07-08-09-utc.webp" alt="Desen și creație">
-            <img class="hero-img img-3" src="cute-kids-holding-paintbrushes-colorful-gouache-ja-2026-01-06-00-27-14-utc.webp" alt="Jucării din lemn">
+            <div class="hero-images" data-aos="zoom-in" data-aos-delay="200">
+                <img class="hero-img img-1" src="a-teacher-walking-among-small-school-children-on-t-2026-01-05-06-31-48-utc.webp" alt="Copii jucându-se">
+                <img class="hero-img img-2" src="creating-finger-painting-2026-01-08-07-08-09-utc.webp" alt="Desen și creație">
+                <img class="hero-img img-3" src="cute-kids-holding-paintbrushes-colorful-gouache-ja-2026-01-06-00-27-14-utc.webp" alt="Jucării din lemn">
+            </div>
         </div>
     </section>
 
