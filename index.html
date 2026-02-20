@@ -1,730 +1,923 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maria Clara Kindergarten | Sibiu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <style>
-        :root {
-            --pink: #ff6b6b;
-            --yellow: #feca57;
-            --blue: #48dbfb;
-            --green: #1dd1a1;
-            --purple: #ff9ff3;
-            --text-dark: #2d3436;
-            --bg-light: #f9fbfc;
-            /* Promo Bar Variables */
-            --promo-height: 40px;
-            --promo-safe-top: env(safe-area-inset-top, 0px);
-            --promo-total: calc(var(--promo-height) + var(--promo-safe-top));
-            /* ONE source of truth for horizontal padding */
-            --container-x: clamp(16px, 3.5vw, 30px);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Clara Kindergarten | Sibiu</title>
 
-        /* --- GLOBAL --- */
-        * { box-sizing: border-box; scroll-behavior: smooth; }
-        body {
-            margin: 0; padding: 0; font-family: 'Quicksand', sans-serif;
-            background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden;
-            padding-top: var(--promo-total);
-        }
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        /* --- PROMO BAR --- */
-        .promo-bar {
-            height: var(--promo-height);
-            padding-top: var(--promo-safe-top);
-            box-sizing: content-box;
-        }
+  <style>
+    :root {
+      --pink: #ff6b6b;
+      --yellow: #feca57;
+      --blue: #48dbfb;
+      --green: #1dd1a1;
+      --purple: #ff9ff3;
+      --text-dark: #2d3436;
+      --bg-light: #f9fbfc;
 
-        /* --- WHATSAPP FLOATING BUTTON --- */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 50;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 56px;
-            height: 56px;
-            background-color: #25D366;
-            color: white;
-            border-radius: 50%;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            transition: all 0.3s ease;
-        }
-        .whatsapp-float:hover {
-            opacity: 0.9;
-            transform: scale(1.1);
-        }
-        h1, h2, h3, h4 { font-family: 'Baloo 2', cursive; line-height: 1.2; margin: 0; }
-        a { text-decoration: none; color: inherit; }
-        
-        /* Container uses the same padding everywhere */
-        .container { 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            width: 100%; 
-            padding-left: var(--container-x);
-            padding-right: var(--container-x);
-        }
-        
-        /* Section padding = vertical only (no horizontal padding here) */
-        .section-padding { 
-            padding: 80px 0;
-        }
-        
-        /* Titluri de Secțiune */
-        .sec-title { font-size: 2.8rem; text-align: center; margin-bottom: 50px; position: relative; color: var(--text-dark); }
-        .sec-title::after {
-            content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-            width: 80px; height: 6px; background: var(--yellow); border-radius: 10px;
-        }
+      /* Promo Bar Variables */
+      --promo-height: 40px;
+      --promo-safe-top: env(safe-area-inset-top, 0px);
+      --promo-total: calc(var(--promo-height) + var(--promo-safe-top));
 
-        /* --- HEADER (MENIU) --- */
-        header {
-            position: fixed; top: var(--promo-total); width: 100%; background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); z-index: 50;
-        }
-        /* Header nav aligns with container */
-        .nav-container { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            padding: 10px var(--container-x); 
-        }
-        .logo { display: flex; align-items: center; }
-        .nav-links { display: none; gap: 20px; font-weight: 700; color: #555; align-items: center; }
-        .nav-links a:hover { color: var(--blue); }
-        .btn-sm { background: var(--blue); color: white; padding: 8px 20px; border-radius: 20px; box-shadow: 0 4px 0px #0a9bc1; transition: 0.2s; }
-        .btn-sm:hover { transform: translateY(-2px); box-shadow: 0 6px 0px #0a9bc1; }
+      /* ✅ ONE source of truth for horizontal padding */
+      --container-x: clamp(16px, 3.5vw, 30px);
+    }
 
-        /* --- 1. HERO --- */
-        .hero {
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-            padding: 120px 0 60px; background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
-            position: relative; overflow: hidden; min-height: 80vh;
-        }
-        .hero-text { z-index: 2; margin-bottom: 40px; }
-        .hero h1 { font-size: 3.5rem; color: var(--text-dark); text-shadow: 3px 3px 0px white, 5px 5px 0px var(--pink); margin-bottom: 20px; font-weight: 800; }
-        .hero p {
-            font-size: 1.2rem; font-weight: 700; color: #444; margin-bottom: 30px;
-            background: rgba(255, 255, 255, 0.85); padding: 12px 24px; border-radius: 20px;
-            border: 3px dashed var(--blue); line-height: 1.5; max-width: 600px;
-        }
-        
-        /* Buton Pulsant */
-        .btn-rainbow {
-            display: inline-block; padding: 16px 36px; font-size: 1.5rem; font-family: 'Baloo 2', cursive; font-weight: 700; color: white;
-            background: var(--pink); border-radius: 50px; box-shadow: 0 6px 0px #e05656; transition: all 0.2s; cursor: pointer; border: none;
-            animation: pulse-btn 2s infinite;
-        }
-        .btn-rainbow:hover { transform: translateY(-4px); box-shadow: 0 10px 0px #e05656; background: var(--yellow); color: #d35400; animation: none; }
-        @keyframes pulse-btn {
-            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7), 0 6px 0px #e05656; }
-            70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0), 0 6px 0px #e05656; }
-            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0), 0 6px 0px #e05656; }
-        }
-        
-        .hero-images { position: relative; width: 100%; max-width: 400px; height: 320px; z-index: 2; }
-        .hero-img { position: absolute; border-radius: 20px; object-fit: cover; box-shadow: 0 15px 25px rgba(0,0,0,0.15); border: 6px solid white; animation: float-img 6s ease-in-out infinite; }
-        .img-1 { width: 70%; height: 220px; top: 0; left: 15%; z-index: 2; border-color: var(--pink); transform: rotate(-2deg); }
-        .img-2 { width: 55%; height: 180px; bottom: 0; left: 0; z-index: 3; border-color: var(--yellow); transform: rotate(4deg); animation-delay: 1s; }
-        .img-3 { width: 55%; height: 160px; bottom: 20px; right: 0; z-index: 1; border-color: var(--blue); transform: rotate(-5deg); animation-delay: 2s; }
-        @keyframes float-img { 0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); } }
+    /* --- GLOBAL --- */
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      padding-top: var(--promo-total);
+    }
 
-        /* Scenery */
-        .css-sun { position: absolute; top: 80px; right: 20px; width: 80px; height: 80px; background: var(--yellow); border-radius: 50%; box-shadow: 0 0 30px #ffd32a, 0 0 60px var(--yellow); animation: pulse-sun 3s infinite alternate; z-index: 1; }
-        @keyframes pulse-sun { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 50px #ffd32a, 0 0 80px var(--yellow); } }
-        .css-cloud { background: white; width: 120px; height: 40px; border-radius: 50px; position: absolute; z-index: 0; opacity: 0.8; animation: float-cloud linear infinite; }
-        .css-cloud::before { content: ''; position: absolute; background: white; border-radius: 50%; width: 50px; height: 50px; top: -20px; left: 15px; }
-        .css-cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; width: 70px; height: 70px; top: -30px; right: 15px; }
-        .cloud1 { top: 15%; animation-duration: 30s; } .cloud2 { top: 25%; transform: scale(0.8); animation-duration: 45s; animation-delay: -15s; }
-        @keyframes float-cloud { 0% { left: -30%; } 100% { left: 120%; } }
+    /* --- PROMO BAR --- */
+    .promo-bar {
+      height: var(--promo-height);
+      padding-top: var(--promo-safe-top);
+      box-sizing: content-box;
+    }
 
-        /* --- Micro-Animații pentru Iconițe --- */
-        @keyframes wiggle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scale(1.1); } }
-        .box:hover .icon-svg, .g-card:hover .icon-svg { animation: wiggle 0.5s ease-in-out infinite; }
+    /* --- WHATSAPP FLOATING BUTTON --- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transition: all 0.3s ease;
+    }
+    .whatsapp-float:hover { opacity: 0.9; transform: scale(1.1); }
 
-        /* --- 2. VALORI --- */
-        .values { display: flex; flex-direction: column; gap: 30px; align-items: center; margin-top: -30px; position: relative; z-index: 3; }
-        .box { background: white; width: 100%; max-width: 320px; border-radius: 30px; padding: 30px 20px; text-align: center; border-bottom: 8px solid; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: transform 0.3s; }
-        .box:nth-child(1) { border-color: var(--purple); } .box:nth-child(2) { border-color: var(--green); } .box:nth-child(3) { border-color: var(--blue); }
-        .box:hover { transform: translateY(-10px); }
-        .icon-svg { width: 60px; height: 60px; margin-bottom: 15px; transition: 0.3s; }
-        .box h3 { font-size: 1.8rem; margin-bottom: 10px; }
-        .box p { font-size: 1.1rem; color: #666; margin: 0; line-height: 1.5; }
+    h1, h2, h3, h4 { font-family: 'Baloo 2', cursive; line-height: 1.2; margin: 0; }
+    a { text-decoration: none; color: inherit; }
 
-        /* --- 3. DESPRE NOI --- */
-        .about-wrap { display: flex; flex-direction: column; gap: 40px; align-items: center; }
-        .about-img-container { width: 100%; max-width: 500px; position: relative; }
-        .about-img { width: 100%; border-radius: 30px; border: 8px solid white; box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: rotate(-2deg); display: block; }
+    /* ✅ Container now controls ALL horizontal padding consistently */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding-left: var(--container-x);
+      padding-right: var(--container-x);
+    }
 
-        /* Am mutat badge-ul în interior (right: 20px) pentru a nu se mai încăleca peste text */
-        .motto-badge { 
-            position: absolute; 
-            bottom: -15px; 
-            right: 20px; 
-            background: var(--pink); 
-            color: white; 
-            padding: 15px 20px; 
-            border-radius: 20px; 
-            font-weight: 700; 
-            max-width: 270px; 
-            box-shadow: 0 10px 20px rgba(255,107,107,0.3); 
-            transform: rotate(2deg); 
-            z-index: 5;
-            font-size: 0.95rem;
-        }
-        .about-grid { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; }
-        .a-card { background: white; padding: 25px; border-radius: 20px; border-left: 6px solid; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; height: 100%; }
-        .a-card:hover { transform: translateX(10px); }
-        .a-card:nth-child(1) { border-color: var(--blue); } .a-card:nth-child(2) { border-color: var(--green); } .a-card:nth-child(3) { border-color: var(--yellow); } .a-card:nth-child(4) { border-color: var(--purple); }
-        .a-card h4 { font-size: 1.4rem; margin-bottom: 8px; }
-        .a-card p { margin: 0; color: #555; font-size: 1.05rem; line-height: 1.4; }
+    /* ✅ Section padding vertical-only */
+    .section-padding { padding: 80px 0; }
 
-        /* --- 4. GRUPELE NOASTRE --- */
-        .groups-sec { background: #fff9ea; }
-        .groups-container { display: flex; flex-direction: column; gap: 30px; align-items: center; }
-        .g-card { background: white; width: 100%; max-width: 320px; border-radius: 30px; padding: 40px 30px 30px; position: relative; border: 3px dashed #ddd; text-align: center; transition: 0.3s; }
-        .g-card:hover { transform: scale(1.05); border-style: solid; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .g-card:nth-child(1):hover { border-color: var(--purple); } .g-card:nth-child(2):hover { border-color: var(--yellow); } .g-card:nth-child(3):hover { border-color: var(--blue); }
-        .age { position: absolute; top: -15px; right: -10px; color: white; font-family: 'Baloo 2', cursive; font-size: 1.2rem; padding: 8px 15px; border-radius: 30px; transform: rotate(10deg); box-shadow: 0 5px 10px rgba(0,0,0,0.2); }
-        .g-card:nth-child(1) .age { background: var(--purple); } .g-card:nth-child(2) .age { background: var(--yellow); color: #333; } .g-card:nth-child(3) .age { background: var(--blue); }
+    /* Titluri de Secțiune */
+    .sec-title {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+      color: var(--text-dark);
+    }
+    .sec-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 6px;
+      background: var(--yellow);
+      border-radius: 10px;
+    }
 
-        /* --- 5. PROGRAMUL ZILNIC --- */
-        .timeline-sec { background: white; }
-        .timeline { position: relative; max-width: 600px; margin: 0 auto; padding: 20px 0; }
-        .timeline::before { content: ''; position: absolute; top: 0; left: 30px; height: 100%; width: 6px; background: #e0f7fa; border-radius: 10px; }
-        .t-item { position: relative; margin-bottom: 40px; padding-left: 80px; }
-        .t-dot { position: absolute; left: 13px; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--pink); color: white; display: flex; justify-content: center; align-items: center; font-weight: bold; border: 4px solid white; box-shadow: 0 0 0 4px #e0f7fa; z-index: 2; transition: 0.3s;}
-        .t-item:hover .t-dot { transform: scale(1.2); }
-        .t-item:nth-child(2) .t-dot { background: var(--yellow); } .t-item:nth-child(3) .t-dot { background: var(--green); } .t-item:nth-child(4) .t-dot { background: var(--blue); } .t-item:nth-child(5) .t-dot { background: var(--purple); }
-        .t-content { background: var(--bg-light); padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; transition: 0.3s;}
-        .t-item:hover .t-content { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-        .t-content::before { content: ''; position: absolute; left: -10px; top: 15px; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-right: 10px solid var(--bg-light); }
-        .t-content h4 { font-size: 1.5rem; color: var(--text-dark); margin-bottom: 5px; }
-        .t-content span { font-weight: 800; color: var(--pink); display: block; margin-bottom: 5px; }
+    /* --- HEADER (MENIU) --- */
+    header {
+      position: fixed;
+      top: var(--promo-total);
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      z-index: 50;
+    }
+    /* ✅ Nav aligns to same padding as container */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px var(--container-x);
+    }
+    .logo { display: flex; align-items: center; }
+    .nav-links { display: none; gap: 20px; font-weight: 700; color: #555; align-items: center; }
+    .nav-links a:hover { color: var(--blue); }
+    .btn-sm {
+      background: var(--blue);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 0px #0a9bc1;
+      transition: 0.2s;
+    }
+    .btn-sm:hover { transform: translateY(-2px); box-shadow: 0 6px 0px #0a9bc1; }
 
-        /* --- 6. GALERIE FOTO --- */
-        .gallery-sec { background: #fdfbf7; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
-        .gal-img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
-        .gal-img:hover { transform: scale(1.05) rotate(2deg); z-index: 2; position: relative; box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+    /* --- HAMBURGER MENU --- */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 10px;
+      z-index: 60;
+    }
+    .hamburger span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background: var(--text-dark);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
 
-        /* --- 7. OFERTA --- */
-        .offer-sec { background: linear-gradient(to bottom, #ffffff, #e0f7fa); }
-        .offer-container { display: flex; flex-direction: column; gap: 30px; align-items: center; }
-        .o-card { background: white; width: 100%; max-width: 350px; border-radius: 30px; padding: 40px 30px; text-align: center; border: 4px dashed; box-shadow: 0 10px 20px rgba(0,0,0,0.08); transition: 0.3s;}
-        .o-card:hover { transform: translateY(-10px); border-style: solid; }
-        .o-card:nth-child(1) { border-color: var(--yellow); } .o-card:nth-child(2) { border-color: var(--purple); }
-        .o-price { display: inline-block; padding: 10px 20px; border-radius: 20px; font-family: 'Baloo 2'; font-size: 1.4rem; color: white; margin-bottom: 20px; }
-        .o-card:nth-child(1) .o-price { background: var(--yellow); color: #333; } .o-card:nth-child(2) .o-price { background: var(--purple); }
-        .o-card ul { list-style: none; padding: 0; margin: 20px 0 0 0; text-align: left; }
-        .o-card li { margin-bottom: 10px; font-weight: 600; color: #555; display: flex; align-items: center; gap: 10px; }
-        .o-card li::before { content: '✔️'; font-size: 1.2rem; }
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-menu a {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu a:hover {
+      color: var(--blue);
+      transform: scale(1.1);
+    }
+    .mobile-menu .btn-sm {
+      font-size: 1.5rem;
+      padding: 12px 30px;
+    }
 
-        /* --- 8. CONTACT --- */
-        .contact-sec { background: white; }
-        .contact-wrap { display: grid; grid-template-columns: 1fr; gap: 40px; }
-        .c-info { 
-            background: var(--pink); 
-            color: white; 
-            padding: 30px; 
-            padding-bottom: 0; /* Scoatem padding-ul de jos pentru a lipi harta frumos de margine */
-            border-radius: 30px; 
-            box-shadow: 0 15px 30px rgba(255,107,107,0.2); 
-            overflow: hidden; 
-            display: flex; 
-            flex-direction: column; 
-        }
-        .c-info h3 { font-size: 1.8rem; margin-bottom: 20px; color: white; }
-        .c-info p { font-size: 1.05rem; margin-bottom: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    /* --- 1. HERO --- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      /* ✅ no random horizontal padding; container will handle it */
+      padding: 120px 0 60px;
+      background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+      position: relative;
+      overflow: hidden;
+      min-height: 80vh;
+    }
+    /* ✅ internal layout wrapper for hero to match container padding */
+    .hero-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .location-tabs { display: flex; gap: 10px; margin-bottom: 25px; }
-        .loc-btn { background: transparent; color: white; border: 2px solid white; padding: 8px 16px; border-radius: 20px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s ease; }
-        .loc-btn:hover, .loc-btn.active { background: white; color: var(--pink); }
+    .hero-text { z-index: 2; }
+    .hero h1 {
+      font-size: 3.5rem;
+      color: var(--text-dark);
+      text-shadow: 3px 3px 0px white, 5px 5px 0px var(--pink);
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #444;
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 12px 24px;
+      border-radius: 20px;
+      border: 3px dashed var(--blue);
+      line-height: 1.5;
+      max-width: 600px;
+    }
 
-        /* Map full-bleed uses the SAME container padding var */
-        .map { 
-            display: none; 
-            width: calc(100% + (2 * var(--container-x))); 
-            height: 280px; 
-            border-radius: 0; 
-            border: none; 
-            margin-top: 20px; 
-            margin-left: calc(-1 * var(--container-x)); 
-            margin-right: calc(-1 * var(--container-x)); 
-            margin-bottom: 0;
-        }
-        .map.active-map { display: block; }
+    /* Buton Pulsant */
+    .btn-rainbow {
+      display: inline-block;
+      padding: 16px 36px;
+      font-size: 1.5rem;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      color: white;
+      background: var(--pink);
+      border-radius: 50px;
+      box-shadow: 0 6px 0px #e05656;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      animation: pulse-btn 2s infinite;
+    }
+    .btn-rainbow:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0px #e05656;
+      background: var(--yellow);
+      color: #d35400;
+      animation: none;
+    }
+    @keyframes pulse-btn {
+      0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7), 0 6px 0px #e05656; }
+      70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0), 0 6px 0px #e05656; }
+      100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0), 0 6px 0px #e05656; }
+    }
 
-        .c-form { display: flex; flex-direction: column; gap: 20px; width: 100%; }
-        .c-form input, .c-form textarea { 
-            width: 100%; 
-            padding: 16px 20px; 
-            border-radius: 20px; 
-            border: 2px solid #eee; 
-            background: #fdfbf7;
-            font-family: 'Quicksand'; 
-            font-size: 1rem; 
-            font-weight: 600; 
-            outline: none; 
-            transition: 0.3s; 
-            box-sizing: border-box; 
-        }
-        .c-form input:focus, .c-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 10px rgba(72,219,251,0.2); background: white; }
-        .c-form textarea { height: 140px; resize: none; }
+    .hero-images { position: relative; width: 100%; max-width: 400px; height: 320px; z-index: 2; }
+    .hero-img { position: absolute; border-radius: 20px; object-fit: cover; box-shadow: 0 15px 25px rgba(0,0,0,0.15); border: 6px solid white; animation: float-img 6s ease-in-out infinite; }
+    .img-1 { width: 70%; height: 220px; top: 0; left: 15%; z-index: 2; border-color: var(--pink); transform: rotate(-2deg); }
+    .img-2 { width: 55%; height: 180px; bottom: 0; left: 0; z-index: 3; border-color: var(--yellow); transform: rotate(4deg); animation-delay: 1s; }
+    .img-3 { width: 55%; height: 160px; bottom: 20px; right: 0; z-index: 1; border-color: var(--blue); transform: rotate(-5deg); animation-delay: 2s; }
+    @keyframes float-img { 0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); } }
 
-        /* --- FOOTER --- */
-        footer { background: var(--text-dark); color: white; text-align: center; padding: 20px; position: relative; margin-top: 50px; }
-        .footer-wave { position: absolute; top: -40px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
-        .footer-wave svg { display: block; width: calc(130% + 1.3px); height: 40px; }
-        .footer-content p { margin: 5px 0; color: #aaa; }
+    /* Scenery */
+    .css-sun { position: absolute; top: 80px; right: 20px; width: 80px; height: 80px; background: var(--yellow); border-radius: 50%; box-shadow: 0 0 30px #ffd32a, 0 0 60px var(--yellow); animation: pulse-sun 3s infinite alternate; z-index: 1; }
+    @keyframes pulse-sun { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 50px #ffd32a, 0 0 80px var(--yellow); } }
+    .css-cloud { background: white; width: 120px; height: 40px; border-radius: 50px; position: absolute; z-index: 0; opacity: 0.8; animation: float-cloud linear infinite; }
+    .css-cloud::before { content: ''; position: absolute; background: white; border-radius: 50%; width: 50px; height: 50px; top: -20px; left: 15px; }
+    .css-cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; width: 70px; height: 70px; top: -30px; right: 15px; }
+    .cloud1 { top: 15%; animation-duration: 30s; } .cloud2 { top: 25%; transform: scale(0.8); animation-duration: 45s; animation-delay: -15s; }
+    @keyframes float-cloud { 0% { left: -30%; } 100% { left: 120%; } }
 
-        /* =========================================
-           MOBILE STYLES (Max-width: 899px)
-           ========================================= */
-        @media (max-width: 899px) {
-            /* DO NOT add horizontal padding to sections */
-            .section-padding { padding: 60px 0; }
-            .c-info { padding: 20px; }
-            .c-info h3 { font-size: 1.5rem; }
-            .c-info p { font-size: 0.95rem; }
-        }
+    /* --- Micro-Animații pentru Iconițe --- */
+    @keyframes wiggle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scale(1.1); } }
+    .box:hover .icon-svg, .g-card:hover .icon-svg { animation: wiggle 0.5s ease-in-out infinite; }
 
-        /* =========================================
-           DESKTOP STYLES (Min-width: 900px)
-           ========================================= */
-        @media (min-width: 900px) {
-            .section-padding { padding: 120px 0; }
-            
-            .nav-links { display: flex; }
-            .hero { padding: 150px 0 100px; }
-            .hero .container { flex-direction: row; justify-content: space-between; }
-            .hero-text { width: 45%; } .hero h1 { font-size: 4.5rem; }
-            .css-sun { width: 150px; height: 150px; top: 100px; right: 10%; }
-            .hero-images { width: 45%; height: 400px; }
-            .img-1 { height: 280px; } .img-2 { height: 220px; } .img-3 { height: 200px; }
-            
-            .values { flex-direction: row; justify-content: center; padding: 0 5%; }
-            
-            /* 2. DESPRE NOI - DESKTOP */
-            .about-wrap { flex-direction: row; justify-content: space-between; align-items: stretch; gap: 60px; }
-            .about-img-container { width: 45%; max-width: 500px; display: flex; align-items: center; } 
-            .about-grid { width: 55%; grid-template-columns: 1fr 1fr; align-content: center; gap: 30px; }
-            
-            .groups-container, .offer-container { flex-direction: row; justify-content: center; align-items: stretch; }
-            .o-card { display: flex; flex-direction: column; }
-            .o-card ul { flex-grow: 1; }
-            
-            /* --- TIMELINE CORECTAT --- */
-            .timeline { 
-                display: flex; 
-                flex-direction: row; 
-                justify-content: space-between; 
-                width: 100%; 
-                max-width: 1000px; /* Îi dăm un maxim ca să stea frumos centrat */
-                margin: 250px auto 220px auto; 
-                padding: 0; 
-            }
-            .timeline::before { top: 50%; left: 0; width: 100%; height: 6px; transform: translateY(-50%); }
-            .timeline::after { display: none; }
-            .t-item { width: 16.66%; padding: 0; margin: 0; position: relative; }
-            .t-item:nth-child(odd), .t-item:nth-child(even) { float: none; padding: 0; margin: 0; text-align: center; }
-            .t-dot { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-            .t-item:hover .t-dot { transform: translate(-50%, -50%) scale(1.3); } 
-            
-            /* CARDURI MAI ÎNGUSTE PENTRU A NU SE ATINGE */
-            .t-content { 
-                width: 200px; /* Scăzut de la 250px */
-                padding: 15px; 
-                position: absolute; 
-                left: 50%; 
-                transform: translateX(-50%); 
-            }
-            .t-content h4 { font-size: 1.2rem; } /* Font un pic mai mic la titlu */
-            .t-content span { font-size: 0.9rem; }
-            .t-content p { font-size: 0.95rem; }
+    /* --- 2. VALORI --- */
+    .values { display: flex; flex-direction: column; gap: 30px; align-items: center; margin-top: -30px; position: relative; z-index: 3; }
+    .box { background: white; width: 100%; max-width: 320px; border-radius: 30px; padding: 30px 20px; text-align: center; border-bottom: 8px solid; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: transform 0.3s; display: flex; flex-direction: column; align-items: center; }
+    .box:nth-child(1) { border-color: var(--purple); } .box:nth-child(2) { border-color: var(--green); } .box:nth-child(3) { border-color: var(--blue); }
+    .box:hover { transform: translateY(-10px); }
+    .icon-svg { width: 60px; height: 60px; margin-bottom: 15px; transition: 0.3s; display: block; margin-left: auto; margin-right: auto; }
+    .box h3 { font-size: 1.8rem; margin-bottom: 10px; }
+    .box p { font-size: 1.1rem; color: #666; margin: 0; line-height: 1.5; }
 
-            .t-item:hover .t-content { transform: translateX(-50%) translateY(-5px); } 
-            .t-item:nth-child(odd) .t-content { bottom: 60px; }
-            .t-item:nth-child(even) .t-content { top: 60px; }
-            .t-item:nth-child(odd) .t-content::before { top: auto; bottom: -10px; left: 50%; transform: translateX(-50%); border: none; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid var(--bg-light); }
-            .t-item:nth-child(even) .t-content::before { top: -10px; left: 50%; transform: translateX(-50%); border: none; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid var(--bg-light); }
+    /* --- 3. DESPRE NOI --- */
+    .about-wrap { display: flex; flex-direction: column; gap: 40px; align-items: center; }
+    .about-img-container { width: 100%; max-width: 500px; position: relative; }
+    .about-img { width: 100%; border-radius: 30px; border: 8px solid white; box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: rotate(-2deg); display: block; }
 
-            .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-            .gal-img { height: 250px; }
-            
-            /* 4. CONTACT - DESKTOP */
-            /* Folosim align-items: stretch pentru ca box-ul roz să fie la fel de înalt ca formularul */
-            .contact-wrap { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 60px; }
-            .map { height: 320px; margin-top: auto; /* Împinge harta automat la baza box-ului roz */ }
-        }
-    </style>
+    .motto-badge {
+      position: absolute;
+      bottom: -15px;
+      right: 20px;
+      background: var(--pink);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      max-width: 270px;
+      box-shadow: 0 10px 20px rgba(255,107,107,0.3);
+      transform: rotate(2deg);
+      z-index: 5;
+      font-size: 0.95rem;
+    }
+
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; }
+    .a-card { background: white; padding: 25px; border-radius: 20px; border-left: 6px solid; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; height: 100%; }
+    .a-card:hover { transform: translateX(10px); }
+    .a-card:nth-child(1) { border-color: var(--blue); } .a-card:nth-child(2) { border-color: var(--green); } .a-card:nth-child(3) { border-color: var(--yellow); } .a-card:nth-child(4) { border-color: var(--purple); }
+    .a-card h4 { font-size: 1.4rem; margin-bottom: 8px; }
+    .a-card p { margin: 0; color: #555; font-size: 1.05rem; line-height: 1.4; }
+
+    /* --- 4. GRUPELE NOASTRE --- */
+    .groups-sec { background: #fff9ea; }
+    .groups-container { display: flex; flex-direction: column; gap: 30px; align-items: center; }
+    .g-card { background: white; width: 100%; max-width: 320px; border-radius: 30px; padding: 40px 30px 30px; position: relative; border: 3px dashed #ddd; text-align: center; transition: 0.3s; display: flex; flex-direction: column; align-items: center; }
+    .g-card:hover { transform: scale(1.05); border-style: solid; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+    .g-card:nth-child(1):hover { border-color: var(--purple); } .g-card:nth-child(2):hover { border-color: var(--yellow); } .g-card:nth-child(3):hover { border-color: var(--blue); }
+    .age { position: absolute; top: -15px; right: -10px; color: white; font-family: 'Baloo 2', cursive; font-size: 1.2rem; padding: 8px 15px; border-radius: 30px; transform: rotate(10deg); box-shadow: 0 5px 10px rgba(0,0,0,0.2); }
+    .g-card:nth-child(1) .age { background: var(--purple); } .g-card:nth-child(2) .age { background: var(--yellow); color: #333; } .g-card:nth-child(3) .age { background: var(--blue); }
+
+    /* --- 5. PROGRAMUL ZILNIC --- */
+    .timeline-sec { background: white; }
+    .timeline { position: relative; max-width: 600px; margin: 0 auto; padding: 20px 0; }
+    .timeline::before { content: ''; position: absolute; top: 0; left: 30px; height: 100%; width: 6px; background: #e0f7fa; border-radius: 10px; }
+    .t-item { position: relative; margin-bottom: 40px; padding-left: 80px; }
+    .t-dot { position: absolute; left: 13px; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--pink); color: white; display: flex; justify-content: center; align-items: center; font-weight: bold; border: 4px solid white; box-shadow: 0 0 0 4px #e0f7fa; z-index: 2; transition: 0.3s; }
+    .t-item:hover .t-dot { transform: scale(1.2); }
+    .t-item:nth-child(2) .t-dot { background: var(--yellow); } .t-item:nth-child(3) .t-dot { background: var(--green); } .t-item:nth-child(4) .t-dot { background: var(--blue); } .t-item:nth-child(5) .t-dot { background: var(--purple); }
+    .t-content { background: var(--bg-light); padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; transition: 0.3s; }
+    .t-item:hover .t-content { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    .t-content::before { content: ''; position: absolute; left: -10px; top: 15px; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-right: 10px solid var(--bg-light); }
+    .t-content h4 { font-size: 1.5rem; color: var(--text-dark); margin-bottom: 5px; }
+    .t-content span { font-weight: 800; color: var(--pink); display: block; margin-bottom: 5px; }
+
+    /* --- 6. GALERIE FOTO --- */
+    .gallery-sec { background: #fdfbf7; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+    .gal-img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+    .gal-img:hover { transform: scale(1.05) rotate(2deg); z-index: 2; position: relative; box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+
+    /* --- 7. OFERTA --- */
+    .offer-sec { background: linear-gradient(to bottom, #ffffff, #e0f7fa); }
+    .offer-container { display: flex; flex-direction: column; gap: 30px; align-items: center; }
+    .o-card { background: white; width: 100%; max-width: 350px; border-radius: 30px; padding: 40px 30px; text-align: center; border: 4px dashed; box-shadow: 0 10px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+    .o-card:hover { transform: translateY(-10px); border-style: solid; }
+    .o-card:nth-child(1) { border-color: var(--yellow); } .o-card:nth-child(2) { border-color: var(--purple); }
+    .o-price { display: inline-block; padding: 10px 20px; border-radius: 20px; font-family: 'Baloo 2'; font-size: 1.4rem; color: white; margin-bottom: 20px; }
+    .o-card:nth-child(1) .o-price { background: var(--yellow); color: #333; } .o-card:nth-child(2) .o-price { background: var(--purple); }
+    .o-card ul { list-style: none; padding: 0; margin: 20px 0 0 0; text-align: left; }
+    .o-card li { margin-bottom: 10px; font-weight: 600; color: #555; display: flex; align-items: center; gap: 10px; }
+    .o-card li::before { content: '✔️'; font-size: 1.2rem; }
+
+    /* --- 8. CONTACT --- */
+    .contact-sec { background: white; }
+    .contact-wrap { display: grid; grid-template-columns: 1fr; gap: 40px; }
+    .c-info {
+      background: var(--pink);
+      color: white;
+      padding: 30px;
+      padding-bottom: 0;
+      border-radius: 30px;
+      box-shadow: 0 15px 30px rgba(255,107,107,0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .c-info h3 { font-size: 1.8rem; margin-bottom: 20px; color: white; }
+    .c-info p { font-size: 1.05rem; margin-bottom: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .location-tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+    .loc-btn {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .loc-btn:hover, .loc-btn.active { background: white; color: var(--pink); }
+
+    /* ✅ Map full-bleed uses SAME container padding variable (fixes overflow/misalignment) */
+    .map {
+      display: none;
+      width: calc(100% + (2 * var(--container-x)));
+      height: 280px;
+      border-radius: 0;
+      border: none;
+      margin-top: 20px;
+      margin-left: calc(-1 * var(--container-x));
+      margin-right: calc(-1 * var(--container-x));
+      margin-bottom: 0;
+    }
+    .map.active-map { display: block; }
+
+    .c-form { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+    .c-form input, .c-form textarea {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 20px;
+      border: 2px solid #eee;
+      background: #fdfbf7;
+      font-family: 'Quicksand';
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      transition: 0.3s;
+      box-sizing: border-box;
+    }
+    .c-form input:focus, .c-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 10px rgba(72,219,251,0.2); background: white; }
+    .c-form textarea { height: 140px; resize: none; }
+
+    /* --- FOOTER --- */
+    footer { background: var(--text-dark); color: white; text-align: center; padding: 20px; position: relative; margin-top: 50px; }
+    .footer-wave { position: absolute; top: -40px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+    .footer-wave svg { display: block; width: calc(130% + 1.3px); height: 40px; }
+    .footer-content p { margin: 5px 0; color: #aaa; }
+
+    /* =========================================
+       MOBILE STYLES (Max-width: 899px)
+       ========================================= */
+    @media (max-width: 899px) {
+      /* ✅ no extra horizontal padding on sections */
+      .section-padding { padding: 60px 0; }
+      .c-info { padding: 20px; }
+      .c-info h3 { font-size: 1.5rem; }
+      .c-info p { font-size: 0.95rem; }
+      /* Hide hero paragraph on mobile */
+      .hero-text p { display: none; }
+    }
+
+    /* =========================================
+       DESKTOP STYLES (Min-width: 900px)
+       ========================================= */
+    @media (min-width: 900px) {
+      .section-padding { padding: 120px 0; }
+
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+
+      /* ✅ Hero desktop layout uses the same container width/padding */
+      .hero-inner {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+        align-items: center;
+        gap: 60px;
+      }
+      .hero-text { width: 45%; }
+      .hero h1 { font-size: 4.5rem; }
+      .css-sun { width: 150px; height: 150px; top: 100px; right: 10%; }
+      .hero-images { width: 45%; height: 400px; }
+      .img-1 { height: 280px; } .img-2 { height: 220px; } .img-3 { height: 200px; }
+
+      .values { flex-direction: row; justify-content: center; padding: 0 5%; }
+
+      /* 2. DESPRE NOI - DESKTOP */
+      .about-wrap { flex-direction: row; justify-content: space-between; align-items: stretch; gap: 60px; }
+      .about-img-container { width: 45%; max-width: 500px; display: flex; align-items: center; }
+      .about-grid { width: 55%; grid-template-columns: 1fr 1fr; align-content: center; gap: 30px; }
+
+      .groups-container, .offer-container { flex-direction: row; justify-content: center; align-items: stretch; }
+      .o-card { display: flex; flex-direction: column; }
+      .o-card ul { flex-grow: 1; }
+
+      /* --- TIMELINE CORECTAT --- */
+      .timeline {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1000px;
+        margin: 250px auto 220px auto;
+        padding: 0;
+      }
+      .timeline::before { top: 50%; left: 0; width: 100%; height: 6px; transform: translateY(-50%); }
+      .timeline::after { display: none; }
+      .t-item { width: 16.66%; padding: 0; margin: 0; position: relative; }
+      .t-item:nth-child(odd), .t-item:nth-child(even) { float: none; padding: 0; margin: 0; text-align: center; }
+      .t-dot { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+      .t-item:hover .t-dot { transform: translate(-50%, -50%) scale(1.3); }
+
+      .t-content {
+        width: 200px;
+        padding: 15px;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .t-content h4 { font-size: 1.2rem; }
+      .t-content span { font-size: 0.9rem; }
+      .t-content p { font-size: 0.95rem; }
+
+      .t-item:hover .t-content { transform: translateX(-50%) translateY(-5px); }
+      .t-item:nth-child(odd) .t-content { bottom: 60px; }
+      .t-item:nth-child(even) .t-content { top: 60px; }
+      .t-item:nth-child(odd) .t-content::before { top: auto; bottom: -10px; left: 50%; transform: translateX(-50%); border: none; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid var(--bg-light); }
+      .t-item:nth-child(even) .t-content::before { top: -10px; left: 50%; transform: translateX(-50%); border: none; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid var(--bg-light); }
+
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+      .gal-img { height: 250px; }
+
+      /* 4. CONTACT - DESKTOP */
+      .contact-wrap { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 60px; }
+      .map { height: 320px; margin-top: auto; }
+    }
+  </style>
 </head>
+
 <body>
+  <!-- Promo Bar -->
+  <div class="promo-bar fixed top-0 left-0 w-full z-[9999] bg-[#F2B94B] text-[#1F2933] border-b border-black/10">
+    <div class="h-full max-w-[min(1240px,92vw)] mx-auto px-4 flex items-center">
 
-    <!-- Promo Bar -->
-    <div class="promo-bar fixed top-0 left-0 w-full z-[9999] bg-[#F2B94B] text-[#1F2933] border-b border-black/10">
-      <div class="h-full max-w-[min(1240px,92vw)] mx-auto px-4 flex items-center">
+      <!-- Desktop / Tablet -->
+      <div class="hidden md:flex w-full items-center justify-between gap-4">
+        <span class="text-[15px] leading-none font-normal whitespace-nowrap">
+          Concept demo • Conținut orientativ • Dezvoltat de sky.ro •
+          <a class="text-[#2F80ED] no-underline hover:underline" href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a>
+          •
+          <a class="text-[#2F80ED] no-underline hover:underline" href="tel:+40720088880">+4 0720 088 880</a>
+        </span>
 
-        <!-- Desktop / Tablet -->
-        <div class="hidden md:flex w-full items-center justify-between gap-4">
-          <span class="text-[15px] leading-none font-normal whitespace-nowrap">
-            Concept demo • Conținut orientativ • Dezvoltat de sky.ro •
-            <a class="text-[#2F80ED] no-underline hover:underline" href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a>
-            •
-            <a class="text-[#2F80ED] no-underline hover:underline" href="tel:+40720088880">+4 0720 088 880</a>
-          </span>
+        <a
+          class="inline-flex items-center justify-center rounded-lg bg-[#2F80ED] px-3 py-2 text-[15px] leading-none font-normal text-white
+                 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+          href="https://wa.me/40720088880"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+      </div>
 
-          <!-- CTA visible only on tablet/desktop -->
-          <a
-            class="inline-flex items-center justify-center rounded-lg bg-[#2F80ED] px-3 py-2 text-[15px] leading-none font-normal text-white
-                   hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
-            href="https://wa.me/40720088880"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </a>
-        </div>
+      <!-- Mobile -->
+      <div class="md:hidden w-full flex items-center justify-between gap-2 text-[12px] leading-none font-normal">
+        <div class="min-w-0 truncate">Concept demo</div>
+        <div class="shrink-0 whitespace-nowrap">Dezvoltat de sky.ro</div>
+        <a class="shrink-0 text-[#2F80ED] no-underline hover:underline" href="tel:+40720088880">+4 0720 088 880</a>
+      </div>
 
-        <!-- Mobile -->
-        <div class="md:hidden w-full flex items-center justify-between gap-2 text-[12px] leading-none font-normal">
-          <!-- Left: can truncate -->
-          <div class="min-w-0 truncate">Concept demo</div>
+    </div>
+  </div>
 
-          <!-- Center: MUST NOT ellipsis, keep 1 line -->
-          <div class="shrink-0 whitespace-nowrap">Dezvoltat de sky.ro</div>
-
-          <!-- Right: phone tel link -->
-          <a class="shrink-0 text-[#2F80ED] no-underline hover:underline" href="tel:+40720088880">+4 0720 088 880</a>
-        </div>
-
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="Maria Clara Logo" style="height: 50px;">
+      </div>
+      <nav class="nav-links">
+        <a href="#acasa">Acasă</a>
+        <a href="#despre">Despre Noi</a>
+        <a href="#grupe">Grupe</a>
+        <a href="#program">Program</a>
+        <a href="#contact" class="btn-sm">Înscriere</a>
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
     </div>
+  </header>
 
-    <header>
-        <div class="nav-container">
-            <div class="logo">
-                <img src="logo.png" alt="Maria Clara Logo" style="height: 50px;">
-            </div>
-            <nav class="nav-links">
-                <a href="#acasa">Acasă</a>
-                <a href="#despre">Despre Noi</a>
-                <a href="#grupe">Grupe</a>
-                <a href="#program">Program</a>
-                <a href="#contact" class="btn-sm">Înscriere</a>
-            </nav>
-        </div>
-    </header>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#acasa" onclick="closeMobileMenu()">Acasă</a>
+    <a href="#despre" onclick="closeMobileMenu()">Despre Noi</a>
+    <a href="#grupe" onclick="closeMobileMenu()">Grupe</a>
+    <a href="#program" onclick="closeMobileMenu()">Program</a>
+    <a href="#contact" class="btn-sm" onclick="closeMobileMenu()">Înscriere</a>
+  </div>
 
-    <section class="hero" id="acasa">
-        <div class="css-sun"></div>
-        <div class="css-cloud cloud1"></div>
-        <div class="css-cloud cloud2"></div>
+  <section class="hero" id="acasa">
+    <div class="css-sun"></div>
+    <div class="css-cloud cloud1"></div>
+    <div class="css-cloud cloud2"></div>
 
-        <div class="container" style="display:flex; flex-direction:column; gap:40px;">
-            <div class="hero-text" data-aos="fade-right">
-                <h1>Aventura cunoașterii începe aici!</h1>
-                <p>O grădiniță acreditată în inima Sibiului, unde educația multilingvă (Română-Germană-Engleză) se împletește cu bucuria jocului zilnic.</p>
-                <a href="#oferta" class="btn-rainbow">Vezi oferta educațională</a>
-            </div>
+    <!-- ✅ Hero content now uses the same container padding as the rest of the site -->
+    <div class="container hero-inner">
+      <div class="hero-text" data-aos="fade-right">
+        <h1>Aventura cunoașterii începe aici!</h1>
+        <p>O grădiniță acreditată în inima Sibiului, unde educația multilingvă (Română-Germană-Engleză) se împletește cu bucuria jocului zilnic.</p>
+        <a href="#oferta" class="btn-rainbow">Vezi oferta educațională</a>
+      </div>
 
-            <div class="hero-images" data-aos="zoom-in" data-aos-delay="200">
-                <img class="hero-img img-1" src="a-teacher-walking-among-small-school-children-on-t-2026-01-05-06-31-48-utc.webp" alt="Copii jucându-se">
-                <img class="hero-img img-2" src="creating-finger-painting-2026-01-08-07-08-09-utc.webp" alt="Desen și creație">
-                <img class="hero-img img-3" src="cute-kids-holding-paintbrushes-colorful-gouache-ja-2026-01-06-00-27-14-utc.webp" alt="Jucării din lemn">
-            </div>
-        </div>
-    </section>
-
-    <div class="values container">
-        <div class="box" data-aos="fade-up" data-aos-delay="0">
-            <svg class="icon-svg lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
-            <h3 style="color: var(--purple);">Multilingv RO-DE-EN</h3>
-            <p>Promovăm multilingvismul prin învățarea limbii germane, abordată natural și prin joc.</p>
-        </div>
-        <div class="box" data-aos="fade-up" data-aos-delay="150">
-            <svg class="icon-svg lucide lucide-utensils" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-            <h3 style="color: var(--green);">Meniuri sănătoase</h3>
-            <p>Meniuri realizate de nutriționist, adaptate pentru alergii alimentare.</p>
-        </div>
-        <div class="box" data-aos="fade-up" data-aos-delay="300">
-            <svg class="icon-svg lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
-            <h3 style="color: var(--blue);">Consiliere</h3>
-            <p>Oferim sprijin prin consiliere psihologică, logopedie și orientare vocațională.</p>
-        </div>
+      <div class="hero-images" data-aos="zoom-in" data-aos-delay="200">
+        <img class="hero-img img-1" src="a-teacher-walking-among-small-school-children-on-t-2026-01-05-06-31-48-utc.webp" alt="Copii jucându-se">
+        <img class="hero-img img-2" src="creating-finger-painting-2026-01-08-07-08-09-utc.webp" alt="Desen și creație">
+        <img class="hero-img img-3" src="cute-kids-holding-paintbrushes-colorful-gouache-ja-2026-01-06-00-27-14-utc.webp" alt="Jucării din lemn">
+      </div>
     </div>
+  </section>
 
-    <section class="section-padding" id="despre">
-        <div class="container">
-            <h2 class="sec-title" data-aos="fade-up">Despre noi</h2>
-            
-            <div class="about-wrap">
-                <div class="about-img-container" data-aos="fade-right">
-                    <img src="children-learning-in-a-school-classroom-2026-01-09-10-50-11-utc.webp" alt="Copil fericit la gradinita" class="about-img">
-                    <div class="motto-badge">
-                        "Cel mai bun mod în care poți face copiii să asculte este să-i faci fericiți."<br>
-                        <span style="font-weight: 500; font-size: 0.9rem;">- Oscar Wilde</span>
-                    </div>
-                </div>
+  <div class="values container">
+    <div class="box" data-aos="fade-up" data-aos-delay="0">
+      <svg class="icon-svg lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1.0 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+      <h3 style="color: var(--purple);">Multilingv RO-DE-EN</h3>
+      <p>Promovăm multilingvismul prin învățarea limbii germane, abordată natural și prin joc.</p>
+    </div>
+    <div class="box" data-aos="fade-up" data-aos-delay="150">
+      <svg class="icon-svg lucide lucide-utensils" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <h3 style="color: var(--green);">Meniuri sănătoase</h3>
+      <p>Meniuri realizate de nutriționist, adaptate pentru alergii alimentare.</p>
+    </div>
+    <div class="box" data-aos="fade-up" data-aos-delay="300">
+      <svg class="icon-svg lucide lucide-heart" xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+      <h3 style="color: var(--blue);">Consiliere</h3>
+      <p>Oferim sprijin prin consiliere psihologică, logopedie și orientare vocațională.</p>
+    </div>
+  </div>
 
-                <div class="about-grid">
-                    <div class="a-card" data-aos="fade-left" data-aos-delay="0">
-                        <h4>Acreditare ARACIP</h4>
-                        <p>Grădiniță oficial acreditată de Ministerul Educației, oferind garanția calității.</p>
-                    </div>
-                    <div class="a-card" data-aos="fade-left" data-aos-delay="100">
-                        <h4>Curte sigură</h4>
-                        <p>Spațiu de joacă generos, cu pavaj cauciucat și jucării educative de exterior.</p>
-                    </div>
-                    <div class="a-card" data-aos="fade-left" data-aos-delay="200">
-                        <h4>Digitalizare</h4>
-                        <p>Folosim table inteligente pentru un act didactic adaptat erei digitale.</p>
-                    </div>
-                    <div class="a-card" data-aos="fade-left" data-aos-delay="300">
-                        <h4>Opționale</h4>
-                        <p>Balet, dansuri, înot, ski, engleză sau karate – descoperim talentul fiecăruia!</p>
-                    </div>
-                </div>
-            </div>
+  <section class="section-padding" id="despre">
+    <div class="container">
+      <h2 class="sec-title" data-aos="fade-up">Despre noi</h2>
+
+      <div class="about-wrap">
+        <div class="about-img-container" data-aos="fade-right">
+          <img src="children-learning-in-a-school-classroom-2026-01-09-10-50-11-utc.webp" alt="Copil fericit la gradinita" class="about-img">
+          <div class="motto-badge">
+            "Cel mai bun mod în care poți face copiii să asculte este să-i faci fericiți."<br>
+            <span style="font-weight: 500; font-size: 0.9rem;">- Oscar Wilde</span>
+          </div>
         </div>
-    </section>
 
-    <section class="section-padding groups-sec" id="grupe">
-        <div class="container">
-            <h2 class="sec-title" data-aos="fade-up">Grupele noastre</h2>
-            <div class="groups-container">
-                <div class="g-card" data-aos="zoom-in" data-aos-delay="0">
-                    <div class="age">2 - 3 ani</div>
-                    <svg class="icon-svg lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-                    <h3 style="color: var(--purple);">Steluțelor</h3>
-                    <p>Primele prietenii și descoperirea lumii prin jocuri senzoriale blânde.</p>
-                </div>
-                <div class="g-card" data-aos="zoom-in" data-aos-delay="150">
-                    <div class="age">4 - 5 ani</div>
-                    <svg class="icon-svg lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                    <h3 style="color: #d35400;">Razelor</h3>
-                    <p>Curiozitate maximă! Învățăm concepte noi și lucrăm frumos în echipă.</p>
-                </div>
-                <div class="g-card" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="age">5 - 6 ani</div>
-                    <svg class="icon-svg lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
-                    <h3 style="color: var(--blue);">Exploratorilor</h3>
-                    <p>Ne pregătim pentru școală cu zâmbete. Dezvoltăm independența!</p>
-                </div>
-            </div>
+        <div class="about-grid">
+          <div class="a-card" data-aos="fade-left" data-aos-delay="0">
+            <h4>Acreditare ARACIP</h4>
+            <p>Grădiniță oficial acreditată de Ministerul Educației, oferind garanția calității.</p>
+          </div>
+          <div class="a-card" data-aos="fade-left" data-aos-delay="100">
+            <h4>Curte sigură</h4>
+            <p>Spațiu de joacă generos, cu pavaj cauciucat și jucării educative de exterior.</p>
+          </div>
+          <div class="a-card" data-aos="fade-left" data-aos-delay="200">
+            <h4>Digitalizare</h4>
+            <p>Folosim table inteligente pentru un act didactic adaptat erei digitale.</p>
+          </div>
+          <div class="a-card" data-aos="fade-left" data-aos-delay="300">
+            <h4>Opționale</h4>
+            <p>Balet, dansuri, înot, ski, engleză sau karate – descoperim talentul fiecăruia!</p>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section class="section-padding timeline-sec" id="program">
-        <div class="container">
-            <h2 class="sec-title" data-aos="fade-up">Programul zilnic</h2>
-            <div class="timeline" data-aos="fade-up" data-aos-duration="1000">
-                <div class="t-item" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
-                    <div class="t-content">
-                        <span>08:00 - 09:00</span>
-                        <h4>Primirea & micul dejun</h4>
-                        <p>Începem ziua cu zâmbete și un meniu sănătos creat de nutriționist.</p>
-                    </div>
-                </div>
-                <div class="t-item" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></div>
-                    <div class="t-content">
-                        <span>09:00 - 11:00</span>
-                        <h4>Activități educaționale</h4>
-                        <p>Învățăm multilingv (RO-DE-EN) prin proiecte, arte și table inteligente.</p>
-                    </div>
-                </div>
-                <div class="t-item" data-aos="zoom-in" data-aos-delay="500">
-                    <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div>
-                    <div class="t-content">
-                        <span>11:00 - 12:00</span>
-                        <h4>Joacă în aer liber</h4>
-                        <p>Ne consumăm energia pe pavajul cauciucat din curtea generoasă.</p>
-                    </div>
-                </div>
-                <div class="t-item" data-aos="zoom-in" data-aos-delay="700">
-                    <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
-                    <div class="t-content">
-                        <span>12:00 - 13:00</span>
-                        <h4>Masa de prânz</h4>
-                        <p>Mâncare delicioasă, caldă și adaptată eventualelor alergii.</p>
-                    </div>
-                </div>
-                <div class="t-item" data-aos="zoom-in" data-aos-delay="900">
-                    <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></div>
-                    <div class="t-content">
-                        <span>13:00 - 15:30</span>
-                        <h4>Ora de odihnă</h4>
-                        <p>Încărcăm bateriile într-un mediu liniștit și relaxant.</p>
-                    </div>
-                </div>
-                <div class="t-item" data-aos="zoom-in" data-aos-delay="1100">
-                    <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></div>
-                    <div class="t-content">
-                        <span>15:30 - 18:00</span>
-                        <h4>Opționale & plecarea</h4>
-                        <p>Gustarea de după-amiază, cursuri extra și pregătirea de plecare.</p>
-                    </div>
-                </div>
-            </div>
+  <section class="section-padding groups-sec" id="grupe">
+    <div class="container">
+      <h2 class="sec-title" data-aos="fade-up">Grupele noastre</h2>
+      <div class="groups-container">
+        <div class="g-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="age">2 - 3 ani</div>
+          <svg class="icon-svg lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+          <h3 style="color: var(--purple);">Steluțelor</h3>
+          <p>Primele prietenii și descoperirea lumii prin jocuri senzoriale blânde.</p>
         </div>
-    </section>
 
-    <section class="section-padding gallery-sec">
-        <div class="container">
-            <h2 class="sec-title" data-aos="fade-up">Spațiul nostru</h2>
-            <div class="gallery-grid">
-                <img src="portrait-of-diverse-schoolchildren-sitting-in-clas-2026-01-08-23-14-11-utc.webp" alt="Sala clasa" class="gal-img" data-aos="flip-left" data-aos-delay="0">
-                <img src="a-wide-view-of-smiling-children-having-lunch-at-th-2026-01-11-08-38-16-utc.webp" alt="Curte gradinita" class="gal-img" data-aos="flip-left" data-aos-delay="100">
-                <img src="cute-little-children-making-beautiful-christmas-gr-2026-01-08-20-21-30-utc.webp" alt="Joaca" class="gal-img" data-aos="flip-left" data-aos-delay="200">
-                <img src="young-teacher-working-with-kids-2026-01-07-23-22-02-utc.webp" alt="Activitati sportive" class="gal-img" data-aos="flip-left" data-aos-delay="300">
-            </div>
+        <div class="g-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="age">4 - 5 ani</div>
+          <svg class="icon-svg lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <h3 style="color: #d35400;">Razelor</h3>
+          <p>Curiozitate maximă! Învățăm concepte noi și lucrăm frumos în echipă.</p>
         </div>
-    </section>
 
-    <section class="section-padding offer-sec" id="oferta">
-        <div class="container">
-            <h2 class="sec-title" data-aos="fade-up">Oferta educațională</h2>
-            <div class="offer-container">
-                <div class="o-card" data-aos="fade-up" data-aos-delay="0">
-                    <div class="o-price">08:00 - 13:00</div>
-                    <h3 style="color: var(--text-dark);">Program normal</h3>
-                    <p>Ideal pentru primii pași în colectivitate.</p>
-                    <ul>
-                        <li>Mic dejun sănătos</li>
-                        <li>Activități multilingve (RO-DE-EN)</li>
-                        <li>Joacă în aer liber (curte proprie)</li>
-                        <li>Asistență medicală</li>
-                    </ul>
-                </div>
-                <div class="o-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="o-price">08:00 - 18:00</div>
-                    <h3 style="color: var(--text-dark);">Program prelungit</h3>
-                    <p>Pachetul complet pentru părinți ocupați.</p>
-                    <ul>
-                        <li>Mic dejun, prânz & gustare</li>
-                        <li>Activități educaționale</li>
-                        <li>Ora de odihnă supravegheată</li>
-                        <li>Cluburi și cursuri opționale</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="g-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="age">5 - 6 ani</div>
+          <svg class="icon-svg lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+          <h3 style="color: var(--blue);">Exploratorilor</h3>
+          <p>Ne pregătim pentru școală cu zâmbete. Dezvoltăm independența!</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section class="section-padding contact-sec" id="contact">
-        <div class="container">
-            <h2 class="sec-title" data-aos="fade-up">Hai să ne cunoaștem!</h2>
-            <div class="contact-wrap">
-                <div class="c-info" data-aos="fade-right">
-                    <h3>Contactează-ne</h3>
-                    
-                    <div class="location-tabs">
-                        <button class="loc-btn active" onclick="switchLocation('loc1')">Locația 1</button>
-                        <button class="loc-btn" onclick="switchLocation('loc2')">Locația 2</button>
-                    </div>
-
-                    <p>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> 
-                        <span id="addressText">Strada Urlea 29, Sibiu</span>
-                    </p>
-
-                    <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 0742 051 121</p>
-                    
-                    <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> contact@mariaclarakindergarten.ro</p>
-                    
-                    <iframe id="map1" class="map active-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2644.252373740121!2d24.166037199999995!3d45.7932634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c679dea14c5a1%3A0x2d59d7eb2eaadd84!2sGradinita%20Maria%20Clara%20Kindergarten!5e1!3m2!1sen!2sro!4v1771579550321!5m2!1sen!2sro" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    <iframe id="map2" class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2643.9988252018725!2d24.082120000000003!3d45.798607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c42a3d057f0a3%3A0x8c339b58d7bb4aa!2sMaria%20Clara%20Kindergarten!5e1!3m2!1sen!2sro!4v1771579596715!5m2!1sen!2sro" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-
-                <form class="c-form" data-aos="fade-left" onsubmit="event.preventDefault(); alert('Mesaj trimis cu succes! Vă vom contacta în curând.');">
-                    <input type="text" placeholder="Numele Părintelui" required>
-                    <input type="text" placeholder="Vârsta Copilului (Ex: 4 ani)" required>
-                    <input type="tel" placeholder="Telefon" required>
-                    <input type="email" placeholder="Email" required>
-                    <textarea placeholder="Mesajul tău (opțional, ex: dorim programul prelungit)..."></textarea>
-                    <button type="submit" class="btn-rainbow" style="width: 100%;">Trimite mesajul</button>
-                </form>
-            </div>
+  <section class="section-padding timeline-sec" id="program">
+    <div class="container">
+      <h2 class="sec-title" data-aos="fade-up">Programul zilnic</h2>
+      <div class="timeline" data-aos="fade-up" data-aos-duration="1000">
+        <div class="t-item" data-aos="zoom-in" data-aos-delay="100">
+          <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+          <div class="t-content">
+            <span>08:00 - 09:00</span>
+            <h4>Primirea & micul dejun</h4>
+            <p>Începem ziua cu zâmbete și un meniu sănătos creat de nutriționist.</p>
+          </div>
         </div>
-    </section>
 
-    <footer>
-        <div class="footer-wave">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C50.62,23.59,111.45,43.25,181.18,52.34,227.17,58.31,273.84,60.84,321.39,56.44Z" fill="white"></path>
-            </svg>
+        <div class="t-item" data-aos="zoom-in" data-aos-delay="300">
+          <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1.0 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></div>
+          <div class="t-content">
+            <span>09:00 - 11:00</span>
+            <h4>Activități educaționale</h4>
+            <p>Învățăm multilingv (RO-DE-EN) prin proiecte, arte și table inteligente.</p>
+          </div>
         </div>
-        <div class="footer-content">
-            <img src="logo.png" alt="Maria Clara Logo" style="height: 80px; margin-bottom: 15px; display: block; margin-left: auto; margin-right: auto;">
-            <p>Acreditare ARACIP | Predare mulingvă RO-DE-EN | Sibiu</p>
-            <p style="margin-top: 20px; font-size: 0.9rem;">© 2026 Maria Clara Kindergarten. Toate drepturile rezervate.</p>
-            <p style="margin-top: 15px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                Crafted in the clouds by 
-                <a href="https://sky.ro" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px;">
-                    <img src="skyro.png" alt="Sky.ro" style="height: 24px; vertical-align: middle;">
-                </a>
-            </p>
+
+        <div class="t-item" data-aos="zoom-in" data-aos-delay="500">
+          <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div>
+          <div class="t-content">
+            <span>11:00 - 12:00</span>
+            <h4>Joacă în aer liber</h4>
+            <p>Ne consumăm energia pe pavajul cauciucat din curtea generoasă.</p>
+          </div>
         </div>
-    </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // Inițializăm animațiile
-        AOS.init({
-            duration: 800, // Durata animației în milisecunde
-            offset: 100,   // Distanța de la care declanșează
-            once: true     // Se animă doar prima dată când dai scroll
-        });
+        <div class="t-item" data-aos="zoom-in" data-aos-delay="700">
+          <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+          <div class="t-content">
+            <span>12:00 - 13:00</span>
+            <h4>Masa de prânz</h4>
+            <p>Mâncare delicioasă, caldă și adaptată eventualelor alergii.</p>
+          </div>
+        </div>
 
-        // Funcție pentru comutarea între locații
-        function switchLocation(loc) {
-            // Selectăm elementele
-            const map1 = document.getElementById('map1');
-            const map2 = document.getElementById('map2');
-            const addressText = document.getElementById('addressText');
-            const btns = document.querySelectorAll('.loc-btn');
-            
-            // Resetăm starea butoanelor
-            btns.forEach(btn => btn.classList.remove('active'));
-            
-            // Comutăm între locații
-            if (loc === 'loc1') {
-                map1.classList.add('active-map');
-                map2.classList.remove('active-map');
-                btns[0].classList.add('active');
-                addressText.textContent = 'Strada Urlea 29, Sibiu';
-            } else {
-                map1.classList.remove('active-map');
-                map2.classList.add('active-map');
-                btns[1].classList.add('active');
-                addressText.textContent = 'Str. Salzburg 8, Sibiu';
-            }
-        }
-    </script>
+        <div class="t-item" data-aos="zoom-in" data-aos-delay="900">
+          <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></div>
+          <div class="t-content">
+            <span>13:00 - 15:30</span>
+            <h4>Ora de odihnă</h4>
+            <p>Încărcăm bateriile într-un mediu liniștit și relaxant.</p>
+          </div>
+        </div>
 
-    <!-- WHATSAPP FLOATING BUTTON (SVG Version - No Font Needed) -->
-    <a
-      href="https://wa.me/40720088880"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
-      class="whatsapp-float"
-    >
-      <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        <div class="t-item" data-aos="zoom-in" data-aos-delay="1100">
+          <div class="t-dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></div>
+          <div class="t-content">
+            <span>15:30 - 18:00</span>
+            <h4>Opționale & plecarea</h4>
+            <p>Gustarea de după-amiază, cursuri extra și pregătirea de plecare.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding gallery-sec">
+    <div class="container">
+      <h2 class="sec-title" data-aos="fade-up">Spațiul nostru</h2>
+      <div class="gallery-grid">
+        <img src="portrait-of-diverse-schoolchildren-sitting-in-clas-2026-01-08-23-14-11-utc.webp" alt="Sala clasa" class="gal-img" data-aos="flip-left" data-aos-delay="0">
+        <img src="a-wide-view-of-smiling-children-having-lunch-at-th-2026-01-11-08-38-16-utc.webp" alt="Curte gradinita" class="gal-img" data-aos="flip-left" data-aos-delay="100">
+        <img src="cute-little-children-making-beautiful-christmas-gr-2026-01-08-20-21-30-utc.webp" alt="Joaca" class="gal-img" data-aos="flip-left" data-aos-delay="200">
+        <img src="young-teacher-working-with-kids-2026-01-07-23-22-02-utc.webp" alt="Activitati sportive" class="gal-img" data-aos="flip-left" data-aos-delay="300">
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding offer-sec" id="oferta">
+    <div class="container">
+      <h2 class="sec-title" data-aos="fade-up">Oferta educațională</h2>
+      <div class="offer-container">
+        <div class="o-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="o-price">08:00 - 13:00</div>
+          <h3 style="color: var(--text-dark);">Program normal</h3>
+          <p>Ideal pentru primii pași în colectivitate.</p>
+          <ul>
+            <li>Mic dejun sănătos</li>
+            <li>Activități multilingve (RO-DE-EN)</li>
+            <li>Joacă în aer liber (curte proprie)</li>
+            <li>Asistență medicală</li>
+          </ul>
+        </div>
+        <div class="o-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="o-price">08:00 - 18:00</div>
+          <h3 style="color: var(--text-dark);">Program prelungit</h3>
+          <p>Pachetul complet pentru părinți ocupați.</p>
+          <ul>
+            <li>Mic dejun, prânz & gustare</li>
+            <li>Activități educaționale</li>
+            <li>Ora de odihnă supravegheată</li>
+            <li>Cluburi și cursuri opționale</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding contact-sec" id="contact">
+    <div class="container">
+      <h2 class="sec-title" data-aos="fade-up">Hai să ne cunoaștem!</h2>
+      <div class="contact-wrap">
+        <div class="c-info" data-aos="fade-right">
+          <h3>Contactează-ne</h3>
+
+          <div class="location-tabs">
+            <button class="loc-btn active" onclick="switchLocation('loc1')">Locația 1</button>
+            <button class="loc-btn" onclick="switchLocation('loc2')">Locația 2</button>
+          </div>
+
+          <p>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="addressText">Strada Urlea 29, Sibiu</span>
+          </p>
+
+          <p>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0742 051 121
+          </p>
+
+          <p>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            contact@mariaclarakindergarten.ro
+          </p>
+
+          <iframe id="map1" class="map active-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2644.252373740121!2d24.166037199999995!3d45.7932634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c679dea14c5a1%3A0x2d59d7eb2eaadd84!2sGradinita%20Maria%20Clara%20Kindergarten!5e1!3m2!1sen!2sro!4v1771579550321!5m2!1sen!2sro" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe id="map2" class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2643.9988252018725!2d24.082120000000003!3d45.798607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c42a3d057f0a3%3A0x8c339b58d7bb4aa!2sMaria%20Clara%20Kindergarten!5e1!3m2!1sen!2sro!4v1771579596715!5m2!1sen!2sro" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <form class="c-form" data-aos="fade-left" onsubmit="event.preventDefault(); alert('Mesaj trimis cu succes! Vă vom contacta în curând.');">
+          <input type="text" placeholder="Numele Părintelui" required>
+          <input type="text" placeholder="Vârsta Copilului (Ex: 4 ani)" required>
+          <input type="tel" placeholder="Telefon" required>
+          <input type="email" placeholder="Email" required>
+          <textarea placeholder="Mesajul tău (opțional, ex: dorim programul prelungit)..."></textarea>
+          <button type="submit" class="btn-rainbow" style="width: 100%;">Trimite mesajul</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-wave">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C50.62,23.59,111.45,43.25,181.18,52.34,227.17,58.31,273.84,60.84,321.39,56.44Z" fill="white"></path>
       </svg>
-    </a>
+    </div>
+    <div class="footer-content">
+      <img src="logo.png" alt="Maria Clara Logo" style="height: 80px; margin-bottom: 15px; display: block; margin-left: auto; margin-right: auto;">
+      <p>Acreditare ARACIP | Predare mulingvă RO-DE-EN | Sibiu</p>
+      <p style="margin-top: 20px; font-size: 0.9rem;">© 2026 Maria Clara Kindergarten. Toate drepturile rezervate.</p>
+      <p style="margin-top: 15px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        Crafted in the clouds by
+        <a href="https://sky.ro" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px;">
+          <img src="skyro.png" alt="Sky.ro" style="height: 24px; vertical-align: middle;">
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      offset: 100,
+      once: true
+    });
+
+    function switchLocation(loc) {
+      const map1 = document.getElementById('map1');
+      const map2 = document.getElementById('map2');
+      const addressText = document.getElementById('addressText');
+      const btns = document.querySelectorAll('.loc-btn');
+
+      btns.forEach(btn => btn.classList.remove('active'));
+
+      if (loc === 'loc1') {
+        map1.classList.add('active-map');
+        map2.classList.remove('active-map');
+        btns[0].classList.add('active');
+        addressText.textContent = 'Strada Urlea 29, Sibiu';
+      } else {
+        map1.classList.remove('active-map');
+        map2.classList.add('active-map');
+        btns[1].classList.add('active');
+        addressText.textContent = 'Str. Salzburg 8, Sibiu';
+      }
+    }
+
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  </script>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a
+    href="https://wa.me/40720088880"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="whatsapp-float"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
 </body>
 </html>
